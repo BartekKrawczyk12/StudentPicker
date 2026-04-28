@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentPicker.Views.ClassManagementView">
+    <Frame BackgroundColor="{StaticResource OffBlack}"
+           BorderColor="{StaticResource White}"
+           CornerRadius="10"
+           Padding="15">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Zarzadzanie klasami"
+                   Style="{StaticResource SubHeadline}"
+                   TextColor="{StaticResource White}"/>
+            <HorizontalStackLayout Spacing="5">
+                <Entry Placeholder="Nazwa nowej klasy"
+                       Text="{Binding Class.NewClassName}"
+                       WidthRequest="150" />
+                <Button Text="+"
+                        Command="{Binding Class.CreateClassCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        WidthRequest="40"/>
+            </HorizontalStackLayout>
+            <Picker Title="Wybierz klase"
+                    ItemsSource="{Binding Class.ClassNames}"
+                    SelectedItem="{Binding Class.SelectedClassName}" />
+            <HorizontalStackLayout Spacing="6" Margin="0,6,0,0">
+                <Entry Placeholder="Nowa nazwa klasy"
+                       Text="{Binding Class.NewSelectedClassName}"
+                       WidthRequest="180" />
+                <Button Text="Zmien nazwe"
+                        Command="{Binding Class.RenameClassCommand}"
+                        IsVisible="{Binding Class.IsClassSelected}"
+                        BackgroundColor="{StaticResource Primary}" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Importuj"
+                        Command="{Binding StudentList.ImportClassCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        IsVisible="{Binding Class.IsClassSelected}" />
+                <Button Text="Eksportuj"
+                        Command="{Binding StudentList.ExportClassCommand}"
+                        BackgroundColor="{StaticResource PrimaryDark}"
+                        IsVisible="{Binding Class.IsClassSelected}" />
+            </HorizontalStackLayout>
+            <Label Text="Eksport zapisuje do wybranego miejsca"
+                   Style="{StaticResource HelperText}"
+                   TextColor="{StaticResource Gray300}" />
+            <Button Text="Usun klase"
+                    Command="{Binding Class.DeleteClassCommand}"
+                    BackgroundColor="{StaticResource PrimaryDark}"
+                    IsVisible="{Binding Class.IsClassSelected}"/>
+        </VerticalStackLayout>
+    </Frame>
+</ContentView>
+
+

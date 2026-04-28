@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:StudentPicker.ViewModels"
+             xmlns:views="clr-namespace:StudentPicker.Views"
+             x:Class="StudentPicker.Views.MainView"
+             Title="System losowania uczniow">
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              ColumnDefinitions="*,2*"
+              Padding="10"
+              RowSpacing="10"
+              ColumnSpacing="10">
+
+            <views:StatusBarView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" />
+            <views:ClassManagementView Grid.Row="1" Grid.Column="0" />
+            <views:StudentControlsView Grid.Row="1" Grid.Column="1" />
+            <views:DrawPanelView Grid.Row="2" Grid.Column="0" />
+            <views:StudentListView Grid.Row="2" Grid.Column="1" />
+
+        </Grid>
+    </ScrollView>
+</ContentPage>
+
+

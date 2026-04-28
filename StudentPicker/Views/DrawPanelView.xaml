@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentPicker.Views.DrawPanelView">
+    <Frame BackgroundColor="{StaticResource OffBlack}"
+           BorderColor="{StaticResource White}"
+           CornerRadius="15"
+           Padding="20"
+           IsVisible="{Binding Class.IsClassSelected}">
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Losowanie ucznia"
+                   Style="{StaticResource SubHeadline}"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource White}" />
+            <Label Text="{Binding Draw.DrawnStudentName}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                  TextColor="{StaticResource White}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   HeightRequest="28"
+                   VerticalOptions="Center"
+                   VerticalTextAlignment="Center"/>
+            <Label Text="{Binding Draw.DrawnStudentNumber}"
+                   FontSize="16"
+                  TextColor="{StaticResource Gray300}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   HeightRequest="24"
+                   VerticalOptions="Center"
+                   VerticalTextAlignment="Center"/>
+            <Button Text="LOSUJ UCZNIA"
+                    Command="{Binding Draw.DrawStudentCommand}"
+                    BackgroundColor="{StaticResource PrimaryDark}"
+                    TextColor="{StaticResource White}"
+                    Padding="20" CornerRadius="15"
+                    HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </Frame>
+</ContentView>
+

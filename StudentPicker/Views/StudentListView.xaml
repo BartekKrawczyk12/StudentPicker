@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentPicker.Views.StudentListView">
+    <Frame BackgroundColor="{StaticResource OffBlack}"
+           BorderColor="{StaticResource White}"
+           CornerRadius="10" Padding="15"
+           IsVisible="{Binding Class.IsClassSelected}"
+           MinimumHeightRequest="300">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Lista uczniow"
+                   Style="{StaticResource SubHeadline}"
+                   TextColor="{StaticResource White}"/>
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding StudentList.Students}" Spacing="5">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="{StaticResource MidnightBlue}"
+                               BorderColor="{StaticResource White}"
+                               CornerRadius="10" Padding="10">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                <Frame Grid.Column="0"
+                                       BackgroundColor="{StaticResource Primary}"
+                                       WidthRequest="40" HeightRequest="40"
+                                       CornerRadius="20" Padding="0"
+                                       VerticalOptions="Center">
+                                    <Label Text="{Binding Number}"
+                                           TextColor="{StaticResource Black}"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="{StaticResource White}"
+                                           IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.StudentList.IsEditing, Converter={StaticResource InverseBoolConverter}}"/>
+                                    <Entry Text="{Binding Name}"
+                                           TextColor="{StaticResource White}"
+                                           BackgroundColor="{StaticResource OffBlack}"
+                                           IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.StudentList.IsEditing}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="2"
+                                        Text="X"
+                                        BackgroundColor="{StaticResource PrimaryDark}"
+                                        TextColor="{StaticResource White}"
+                                        WidthRequest="40"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.StudentList.RemoveStudentCommand}"
+                                        CommandParameter="{Binding}"
+                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.StudentList.IsEditing}"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Frame>
+</ContentView>
+
